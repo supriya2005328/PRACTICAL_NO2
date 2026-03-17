@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Registration Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>User Registration Page</h2>
+
+    <div class="buttons">
+        <button onclick="showForm()">Add Data</button>
+        <button onclick="showData()">View Stored Data</button>
+    </div>
+
+    <!-- REGISTRATION FORM -->
+    <div id="formBox" class="box">
+        <h3>Registration Form</h3>
+
+        <label>Name</label>
+        <input type="text" id="name" >
+
+        <label>Email</label>
+        <input type="email" id="email">
+
+        <label>Gender</label>
+        <select id="gender">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <label>Contact No</label>
+        <input type="text" id="contact">
+
+        <label>Address</label>
+        <textarea id="address"></textarea>
+
+        <label>Password</label>
+        <input type="password" id="password">
+
+        <button class="submit" onclick="registerUser()">Register</button>
+    </div>
+
+    <!-- STORED DATA -->
+    <div id="dataBox" class="box" style="display:none;">
+        <h3>Stored Users</h3>
+
+        <table border="1" width="100%">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Gender</th>
+                    <th>Contact</th>
+                    <th>Address</th>
+                </tr>
+            </thead>
+            <tbody id="userTable"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function showForm() {
+        document.getElementById("formBox").style.display = "block";
+        document.getElementById("dataBox").style.display = "none";
+    }
+
+    function showData() {
+        document.getElementById("formBox").style.display = "none";
+        document.getElementById("dataBox").style.display = "block";
+        loadData();
+    }
+
+    function registerUser() {
+
+        var user = {
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            gender: document.getElementById("gender").value,
+            contact: document.getElementById("contact").value,
+            address: document.getElementById("address").value,
+            password: document.getElementById("password").value
+        };
+
+        var users = JSON.parse(localStorage.getItem("users")) || [];
+        users.push(user);
+        localStorage.setItem("users", JSON.stringify(users));
+
+        alert("Registration Successful");
+
+        clearForm();
+        showData();   
+    }
+
+    function clearForm() {
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("gender").value = "";
+        document.getElementById("contact").value = "";
+        document.getElementById("address").value = "";
+        document.getElementById("password").value = "";
+    }
+
+    function loadData() {
+        var users = JSON.parse(localStorage.getItem("users")) || [];
+        var table = document.getElementById("userTable");
+        table.innerHTML = "";
+
+        for (var i = 0; i < users.length; i++) {
+            table.innerHTML += `
+                <tr>
+                    <td>${users[i].name}</td>
+                    <td>${users[i].email}</td>
+                    <td>${users[i].gender}</td>
+                    <td>${users[i].contact}</td>
+                    <td>${users[i].address}</td>
+                </tr>
+            `;
+        }
+    }
+</script>
+
+</body>
+</html>
